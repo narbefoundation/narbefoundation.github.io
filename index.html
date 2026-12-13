@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>NARBE Foundation - One and Two Button Games and Tools</title>
+<title>NARBE Foundation | Free Switch Kits for Independent Play</title>
+<meta name="description" content="NARBE Foundation provides free switch kits to help people play independently and helps keep Benny’s Hub and SwitchedGames free for everyone."/>
 <link rel="icon" type="image/png" href="images/branding/favicon.png"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -297,6 +298,54 @@
     margin-bottom: 1rem; 
   }
   
+  .hero .mission-question {
+    --scan-color: #291d50;
+    --scan-fill: #ffe398;
+    font-weight: 700;
+    line-height: 1.35;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .mission-question span,
+  .mission-question strong {
+    padding-inline: .09em;
+    margin-inline: -.09em;
+    border-radius: .12em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .mission-question strong {
+    display: inline-block;
+    max-width: 100%;
+    background-color: var(--scan-fill);
+    color: var(--scan-color);
+    font-weight: 800;
+  }
+
+  /* One pass with shorter beats for "can" and "you", then hold the last phrase. */
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .mission-question { --highlight-start: 2300ms; }
+    .mission-question span:nth-child(1) { animation: scan-word 380ms var(--highlight-start); }
+    .mission-question span:nth-child(2) { animation: scan-word 230ms calc(var(--highlight-start) + 380ms); }
+    .mission-question span:nth-child(3) { animation: scan-word 250ms calc(var(--highlight-start) + 610ms); }
+    .mission-question span:nth-child(4) { animation: scan-word 380ms calc(var(--highlight-start) + 860ms); }
+    .mission-question span:nth-child(5) { animation: scan-word 310ms calc(var(--highlight-start) + 1240ms); }
+    .mission-question strong { animation: wait-for-scan calc(var(--highlight-start) + 1550ms); }
+  }
+
+  @keyframes scan-word {
+    from, to { background-color: var(--scan-fill); color: var(--scan-color); }
+  }
+  @keyframes wait-for-scan {
+    from, to { background-color: transparent; color: inherit; }
+  }
+
+  @media (max-width: 370px) {
+    .hero .mission-question { font-size: 2rem; }
+  }
+
   .hero-subtitle { 
     font-size: 1.125rem; 
     margin-bottom: 2rem; 
@@ -358,20 +407,65 @@
     border-radius: 15px;
   }
 
+  .story-video {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    font-weight: 600;
+    color: #fde68a;
+    text-wrap: balance;
+    text-underline-offset: 0.2em;
+    scroll-margin-block: 7rem;
+  }
+  .story-video:hover { color: white; }
+  .story-video:focus-visible { outline-color: #fde68a; }
+  .story-video svg { flex: none; }
+
   /* Initiatives */
   .initiatives {
     padding: 56px 0;
     background: #ffffff;
   }
 
+  .kit-intro {
+    display: grid;
+    grid-template-columns: minmax(220px, 300px) 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    max-width: 960px;
+    margin: 1.5rem auto 0;
+    text-align: left;
+  }
+
+  .kit-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 5px #0a11251a);
+  }
+
+  .kit-intro .section-subtitle + .section-subtitle { margin-top: 0.75rem; }
+  .kit-intro .card-link { margin-top: 1rem; }
+
+  @media (max-width: 760px) {
+    .kit-intro { grid-template-columns: 1fr; gap: 1rem; text-align: center; }
+    .kit-photo { width: min(100%, 225px); margin: auto; }
+    .hero { padding: 48px 0 36px; }
+    .cta-btn { padding-inline: 1.5rem; }
+  }
+
   .initiatives-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px),1fr));
     gap: 2rem;
     margin-top: 3rem;
   }
 
   .initiative-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     background: white;
     padding: 2rem;
     border-radius: 15px;
@@ -404,8 +498,10 @@
     margin-bottom: 1.5rem;
   }
 
+  .initiative-card .card-link { margin-top: auto; }
+
   .card-link {
-    color: #6366f1;
+    color: var(--primary-dark);
     text-decoration: none;
     font-weight: 600;
     display: inline-flex;
@@ -419,75 +515,97 @@
 
   /* Support Section */
   .support-section {
-    padding: 56px 0 10px;
+    border-top: 1px solid #e2e8f0;
+    padding: 56px 0;
     background: #fff;
   }
 
   .support-content {
-    max-width: 1200px;
-    margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: start;
-    text-align: left;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    grid-template-areas: "story form" "details details";
+    gap: 1.5rem clamp(2rem, 4vw, 3.5rem);
+    color: #475569;
+    font-size: 1.0625rem;
   }
 
-  /* .support-text { align-self: center; } Removed to fix alignment */
-
-  .support-text .section-title {
-    text-align: left;
+  .support-text { grid-area: story; align-self: start; width: 100%; min-width: 0; }
+  .support-text .section-title { line-height: 1.2; text-wrap: balance; }
+  .support-impact {
+    container-type: inline-size;
+    margin: 1.25rem 0;
+    padding: 1rem 0;
+    border-block: 1px solid #e2e8f0;
   }
-
-  .support-list {
-    list-style: none;
-    padding: 0;
-    margin: 2rem 0;
-    text-align: left;
+  .support-impact p {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 1rem;
+    align-items: center;
   }
+  .support-impact p + p { margin-top: 1rem; }
+  .support-impact strong { font-size: 2.375rem; line-height: 1.15; color: var(--primary-dark); }
+  .support-thanks { margin-top: 1rem; color: #1e293b; font-weight: 600; text-wrap: balance; }
+  .support-share { margin-top: 0.5rem; }
+  .support-details {
+    grid-area: details;
+    min-width: 0;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.75rem 2rem;
+  }
+  .support-details .transparency-note { margin: 0; }
+  .givebutter-embed { grid-area: form; margin-top: 0; width: 100%; min-width: 0; }
+  .givebutter-embed givebutter-widget { min-height: 0; }
+  .gift-guide { font-size: 1rem; margin-top: 0.75rem; }
+  .gift-guide summary {
+    cursor: pointer;
+    color: #4f46c9;
+    font-weight: 600;
+    padding-block: 0.625rem;
+    scroll-margin-block: 7rem;
+  }
+  .gift-guide summary:hover { text-decoration: underline; }
+  .gift-guide h3 {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e8f0;
+    color: #1e293b;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .gift-guide p { margin-top: 0.5rem; }
 
-  .givebutter-embed {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    margin-top: 5rem;
+  @media (min-width: 901px) {
+    /* Keep the form alongside the open guide, within this row of the donation section. */
+    .support-content:has(.gift-guide[open]) .givebutter-embed { align-self: stretch; }
+    .support-content:has(.gift-guide[open]) givebutter-widget {
+      position: sticky;
+      top: calc(var(--header-h) + 1rem);
+    }
   }
 
   @media (max-width: 900px) {
     .support-content {
-      grid-template-columns: 1fr;
-      text-align: center;
-      gap: 2rem;
+      grid-template-areas: "story" "form" "details";
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+      justify-items: center;
     }
-
-    .givebutter-embed {
-      margin-top: 0;
-    }
-    
-    .support-text .section-title {
-      text-align: center;
-    }
-    
-    .support-list {
-      display: inline-block;
-      text-align: left;
-      margin: 2rem auto;
-    }
+    .support-text, .support-details { max-width: 32rem; text-align: center; }
+    .support-details { grid-template-columns: 1fr; justify-items: center; }
+    .support-impact { text-align: left; margin: 1rem 0; }
+    .support-impact p { grid-template-columns: 5rem 1fr; font-size: 1rem; gap: 1rem; }
+    .support-impact strong { font-size: 1.7rem; }
+    .givebutter-embed { max-width: 440px; }
   }
 
-  .support-list li {
-    margin-bottom: 0.75rem;
-    padding-left: 1.5rem;
-    position: relative;
-    color: #475569;
-  }
-
-  .support-list li::before {
-    content: "•";
-    color: #6366f1;
-    font-weight: bold;
-    position: absolute;
-    left: 0;
+  @container (max-width: 19rem) {
+    .support-impact p { grid-template-columns: 1fr; gap: 0.25rem; text-align: center; }
   }
 
   .newsletter-section {
@@ -513,8 +631,8 @@
 
   .transparency-note {
     font-size: 0.9rem;
-    color: #94a3b8;
-    margin: 2rem 0;
+    color: #52647b;
+    margin-bottom: 1rem;
   }
 
   /* Contact section */
@@ -526,15 +644,25 @@
   
   .contact-info { 
     display: grid; 
-    grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); 
-    gap: 2rem; 
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
     margin: 3rem 0 0; 
+  }
+
+  @media (max-width: 70rem) {
+    .contact-info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 36rem) {
+    .contact-info { grid-template-columns: 1fr; }
   }
   
   .contact-card { 
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+    background: linear-gradient(135deg, #5767ce 0%, #764ba2 100%);
     color: white; 
-    padding: 2rem; 
+    padding: 2rem 1rem;
+    overflow-wrap: anywhere;
+    scroll-margin-block: 7rem;
     border-radius: 15px; 
     box-shadow: 0 5px 20px rgba(0,0,0,0.08); 
   }
@@ -545,10 +673,10 @@
     font-size: 1.2rem;
   }
   
-  .contact-card p, .contact-card a { 
-    color: rgba(255,255,255,0.9); 
-    text-decoration: none;
-  }
+  a.contact-card { text-decoration: none; }
+  .contact-card p, .contact-card a { color: white; }
+  .contact-card a, .story-contact span { text-decoration: underline; text-underline-offset: 0.2em; }
+  .story-contact:hover span { text-decoration-thickness: 2px; }
 
   @keyframes bounce-glow {
     0%, 100% { transform: translateY(0); box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
@@ -1443,7 +1571,7 @@
       <ul class="nav-links" id="nav-links" role="navigation" aria-label="Main navigation">
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="#founder">Founder</a></li>
-        <li><a href="#projects">Initiatives</a></li>
+        <li><a href="#projects">Switch Kits</a></li>
         <li><a href="#news">News</a></li>
         <li><a href="resources.html">Resources</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -1460,12 +1588,12 @@
   <main id="main">
     <section class="hero">
       <div class="container">
-        <h1>Our Mission</h1>
-        <p class="hero-subtitle">NARBE Foundation believes people with complex needs deserve autonomy, connection, and choice. Right now, our focus is switch-based access, gaming and entertainment.</p>
+        <h1 class="mission-question"><span>What</span> <span>can</span> <span>you</span> <span>do</span> <span>with</span> <strong>one button?</strong></h1>
+        <p class="hero-subtitle">NARBE Foundation helps people with complex access needs play, connect, and make their own choices. We start with what someone can do independently using a single switch.</p>
 
         <div style="margin-top: 1rem;">
-          <a href="#projects" class="cta-btn cta-primary">See Our Current Initiatives</a>
-          <a href="#support" class="cta-btn cta-secondary">Support Our Work</a>
+          <a href="#projects" class="cta-btn cta-primary">Switch Kit Program</a>
+          <a href="#support" class="cta-btn cta-secondary">Help Send a Kit</a>
         </div>
       </div>
     </section>
@@ -1475,9 +1603,14 @@
         <div class="story-content">
           <div class="story-text">
             <h2 class="section-title" style="color:#fff;">Founders' Story</h2>
-            <p>We are Ari, Nancy, and Ben — a family, and a team. Ben lives with an ultra-rare condition called TUBB4A-related leukodystrophy. As his condition progressed, he became nonspeaking and quadriplegic, leaving him with very limited options for interaction.</p>
-            <p>When we searched for tools to help Ben, most focused only on basic communication. Ben wanted more — to play games, browse the internet, watch his favorite shows, and truly connect with the world. So, we built our own custom two-button system that Ben controls with his head.</p>
-            <p>Our focus is now on sharing these games and tools, optimized specifically for one and two button users, so others can find the same joy and connection.</p>
+            <p>We’re Ari, Nancy, and Ben, the family behind NARBE Foundation. Ben lives with an ultra-rare condition called TUBB4A-related leukodystrophy. As his condition progressed, he became nonspeaking and quadriplegic.</p>
+            <p>Ben wanted to play games, browse the internet, and watch his favorite shows. Most of the tools we found focused on communication. So we built a system with two buttons Ben can press with his head. He gets to choose what to play and when to play it.</p>
+            <p>Two buttons work for Ben. For someone who can comfortably press just one, the choices can light up one at a time. A single press selects the one they want.</p>
+            <p>What started as a way to give our brother more independence has grown into a mission to make that same opportunity available to others.</p>
+            <a class="story-video" href="https://youtu.be/9UNV3CK46SI" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 1.5 16 9 3 16.5Z"/></svg>
+              <span>Watch Our Family’s Story on YouTube (4:35)<span class="sr-only"> (opens in a new tab)</span></span>
+            </a>
           </div>
           <div class="story-image">
             <img alt="NARBE Foundation Family" src="https://raw.githubusercontent.com/narbefoundation/images/main/website-family.png">
@@ -1489,39 +1622,79 @@
     <section class="initiatives" id="projects">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Current Initiatives</h2>
-          <p class="section-subtitle">Our own program is the Adaptive Switch Kit Program. We also put some resources toward the shared infrastructure that keeps Benny's Hub and SwitchedGames free and open source, such as AI tools for open-source game development and improvements to shared website assets.</p>
+          <h2 class="section-title">Switch Kit Program</h2>
+          <div class="kit-intro">
+            <img class="kit-photo" src="images/switchkit/switch-kit.webp" width="1254" height="1254" alt="Red and green switches connected to a USB adapter with a splitter cable."/>
+            <div>
+              <p class="section-subtitle"><strong>We believe the ability to play independently shouldn’t depend on what someone can afford.</strong> That’s why we keep our games and tools free and provide switch kits at no cost to people who need them.</p>
+              <p class="section-subtitle">Each kit includes two large buttons called switches, a USB adapter, a splitter cable, and mounting strips. With one switch or both, you can play games and use tools in Benny’s Hub.</p>
+              <p class="section-subtitle">The kit is also designed to work with most switch-accessible apps and recreational software.</p>
+              <a href="switchkit.html#newsletter" class="card-link">How to apply for a free kit &rarr;</a>
+            </div>
+          </div>
         </div>
         <div class="initiatives-grid">
           <div class="initiative-card">
-            <img class="card-logo" src="images/branding/beamin-benny.png" alt="Benny's Hub logo" />
-            <h3>Benny's Hub</h3>
-            <p>The project that started it all. Built specifically for Ben — nonspeaking, quadriplegic, with two-button access — and released for anyone to use. Available as a free web app, and the Electron App is available on GitHub.</p>
-            <a href="https://narbehouse.github.io/bennyshub" target="_blank" rel="noopener" class="card-link">Explore Benny's Hub &rarr;</a>
+            <img class="card-logo" src="images/branding/beamin-benny.png" alt="" />
+            <h3>Benny’s Hub</h3>
+            <p>Explore Ben’s collection of free games and tools. Auto Scan highlights each option in turn so you can choose independently with one switch. With two switches, press one to scan through the options and the other to select.</p>
+            <a href="https://narbehouse.github.io/bennyshub" target="_blank" rel="noopener" class="card-link">Explore Benny’s Hub &rarr;</a>
           </div>
           <div class="initiative-card">
-            <img class="card-logo" src="images/logos/switchedgames-logo.svg" alt="SwitchedGames logo" />
-            <h3>SwitchedGames</h3>
-            <p>A growing library of free one and two switch games, built by NARBE House and a community of volunteers. Play free in your browser and explore games designed for one and two switch access.</p>
-            <a href="https://switchedgames.org" target="_blank" rel="noopener" class="card-link">Explore SwitchedGames &rarr;</a>
+            <img class="card-logo" src="images/logos/switchedgames-logo.svg" alt="" />
+            <h3>SwitchedGames.org</h3>
+            <p>Browse the full catalog of free games hosted in Benny’s Hub. The catalog isn’t currently switch accessible. To choose and play games independently with switches, use Benny’s Hub.</p>
+            <a href="https://switchedgames.org" target="_blank" rel="noopener" class="card-link">Browse the Catalog &rarr;</a>
           </div>
           <div class="initiative-card">
-            <svg class="card-logo" viewBox="0 0 64 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="16" cy="16" r="14" fill="#ef4444"/>
-              <circle cx="16" cy="16" r="14" fill="none" stroke="#b91c1c" stroke-width="2"/>
-              <ellipse cx="11" cy="10" rx="5" ry="3" fill="#ffffff" opacity="0.35"/>
-              <circle cx="48" cy="16" r="14" fill="#3b82f6"/>
-              <circle cx="48" cy="16" r="14" fill="none" stroke="#1d4ed8" stroke-width="2"/>
-              <ellipse cx="43" cy="10" rx="5" ry="3" fill="#ffffff" opacity="0.35"/>
-            </svg>
-            <h3>Adaptive Switch Kit Program</h3>
-            <p>Free 2-button switch kits for recreational use, funded entirely by our community and partners. Kits are offered through an application process, subject to availability. Sign up for our newsletter so you don't miss the next round.</p>
-            <a href="switchkit.html" class="card-link">Explore the Adaptive Switch Kit Program &rarr;</a>
-          </div>
-          <div class="initiative-card">
+            <img class="card-logo" src="images/branding/favicon.png" alt="" />
             <h3>Resources and Community</h3>
-            <p>A list of resources for one and two button access, and a Discord community where families and builders learn, share ideas, and collaborate.</p>
-            <a href="resources.html" class="card-link">See Resources &rarr;</a>
+            <p>You can also play with a keyboard, mouse, or touchscreen. Our guides can help you find a setup that works for you. Families and builders share ideas in our Discord community.</p>
+            <a href="resources.html" class="card-link">Find Resources &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="support-section" id="support">
+      <div class="container">
+        <div class="support-content">
+          <div class="support-text">
+            <h2 class="section-title">Help Send the Next Kit</h2>
+            <p>For someone with complex access needs, something as simple as choosing a game or deciding to play another round can mean a great deal. Your support helps make those everyday choices possible.</p>
+            <div class="support-impact">
+              <p><strong>200+</strong> <span>people have benefited from the Switch Kit Program.</span></p>
+              <p><strong>$75</strong> <span>is the approximate cost of providing a complete switch kit to someone who needs one.</span></p>
+              <p><strong>$6.25</strong> <span>a month adds up to roughly the cost of one kit each year.</span></p>
+            </div>
+            <p>We’re a small, family-run nonprofit. Every gift helps us send more switches, develop accessible experiences, and keep our games and tools free for everyone.</p>
+            <p class="support-thanks">Thank you for helping us give more people the freedom to play.</p>
+            <p class="support-share">Sharing our mission can help us reach someone who needs a switch kit.</p>
+            <details class="gift-guide">
+              <summary>Monthly Gifts &amp; Kit Sponsorships</summary>
+              <p>To give $6.25 a month, choose <strong>Monthly</strong> and enter <strong>6.25</strong> under <strong>Other</strong>. For a one-time gift, enter any amount under <strong>Other</strong>.</p>
+              <p>Kit costs vary. At about $75 per kit, three $25 gifts could cover one kit, $150 could cover two, and $375 could cover five.</p>
+              <h3>Sponsor a Round of Switch Kits</h3>
+              <p>A gift of <strong>$750</strong> can help provide approximately <strong>10 switch kits</strong> in an upcoming distribution round. Individuals, families, businesses, and organizations are welcome to help make a round possible.</p>
+              <p>With permission, we may recognize the generosity of our supporters in our newsletter.</p>
+              <p>To opt in, select <strong>Add note/comment</strong> and let us know we may thank you by name. Include the name you’d like us to use for you, your family, or your organization.</p>
+            </details>
+          </div>
+
+          <div class="givebutter-embed">
+            <givebutter-widget id="j2VzQj"></givebutter-widget>
+            <noscript>
+              <div class="fallback-message">
+                JavaScript is required to use the embedded donation form.
+                Please donate here:
+                <a href="https://givebutter.com/donate-narbe">https://givebutter.com/donate-narbe</a>
+              </div>
+            </noscript>
+          </div>
+
+          <div class="support-details">
+            <p class="transparency-note">NARBE Foundation is a registered nonprofit. Donations fund the Switch Kit Program and help cover shared costs for Benny’s Hub and SwitchedGames.org, including website improvements and AI tools for game development.</p>
+            <p><a href="https://givebutter.com/donate-narbe" target="_blank" rel="noopener" class="card-link">Donate on Givebutter &rarr;</a></p>
           </div>
         </div>
       </div>
@@ -1560,7 +1733,7 @@
             <div class="ml-form-embedContent">
               
                 <h4>Sign Up for Updates</h4>
-                <p style="background-color: transparent;">Get the latest news direct to your email.</p>
+                <p style="background-color: transparent;">We’ll email you the link to apply for a free kit when the next round opens, along with news from NARBE Foundation.</p>
               
             </div>
 
@@ -1695,36 +1868,6 @@
       </div>
     </section>
 
-    <section class="support-section" id="support">
-      <div class="container">
-        <div class="support-content">
-          <div class="support-text">
-            <h2 class="section-title">Support Us</h2>
-            
-            <ul class="support-list" style="margin: 1rem 0;">
-              <li>Give free 2-button switch kits to people who need them through the Adaptive Switch Kit Program</li>
-              <li>Help keep SwitchedGames free and open source by supporting its shared infrastructure, such as AI tools for open-source game development and improvements to shared website assets</li>
-              <li>Sustain this work long-term so these tools stay free and available</li>
-            </ul>
-
-            <p class="transparency-note">The NARBE Foundation is a registered nonprofit. Donations fund our switch kit program and the shared infrastructure that keeps SwitchedGames free and open source.</p>
-            <p style="margin-top: 1rem;"><a href="https://givebutter.com/donate-narbe" target="_blank" rel="noopener" style="color: #6366f1; font-weight: 600;">Givebutter Campaign</a></p>
-          </div>
-
-          <div class="givebutter-embed">
-            <givebutter-widget id="j2VzQj"></givebutter-widget>
-            <noscript>
-              <div class="fallback-message">
-                JavaScript is required to use the embedded donation form.
-                Please donate here:
-                <a href="https://givebutter.com/donate-narbe">https://givebutter.com/donate-narbe</a>
-              </div>
-            </noscript>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="contact" id="contact">
       <div class="container">
         <div class="section-header">
@@ -1732,14 +1875,18 @@
           <p class="section-subtitle">We'd love to hear from you.</p>
         </div>
         <div class="contact-info">
-          <div class="contact-card">
-            <h4>Email</h4>
-            <p><a href="mailto:info@narbefoundation.org" style="color:rgba(255,255,255,0.9); text-decoration:none;">info@narbefoundation.org</a></p>
-          </div>
-          <a class="contact-card clickable" href="https://forms.gle/au6DDP1FExDm5DRd6" rel="noopener noreferrer" style="text-decoration: none; color: inherit;" target="_blank">
+          <a class="contact-card clickable" href="https://forms.gle/au6DDP1FExDm5DRd6" tabindex="0" rel="noopener noreferrer" target="_blank">
             <h4>Need Help?</h4>
             <p>Complete our intake form to get started</p>
           </a>
+          <a class="contact-card story-contact" href="mailto:info@narbefoundation.org?subject=My%20Switch%20Kit%20Experience" tabindex="0">
+            <h4>Share Your Experience</h4>
+            <p><span>Email us</span> about your switch kit. We’ll only share your story with your permission.</p>
+          </a>
+          <div class="contact-card">
+            <h4>Email</h4>
+            <p><a href="mailto:info@narbefoundation.org" tabindex="0">info@narbefoundation.org</a></p>
+          </div>
           <div class="contact-card">
             <h4>Mail and Packages</h4>
             <p>NARBE Foundation<br/>5775 Post Rd #149<br/>East Greenwich, RI 02818</p>
