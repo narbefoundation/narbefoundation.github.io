@@ -319,27 +319,12 @@
   .mission-question strong {
     display: inline-block;
     max-width: 100%;
-    background-color: var(--scan-fill);
-    color: var(--scan-color);
     font-weight: 800;
   }
 
-  /* One pass with shorter beats for "can" and "you", then hold the last phrase. */
-  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    .mission-question { --highlight-start: 2300ms; }
-    .mission-question span:nth-child(1) { animation: scan-word 380ms var(--highlight-start); }
-    .mission-question span:nth-child(2) { animation: scan-word 230ms calc(var(--highlight-start) + 380ms); }
-    .mission-question span:nth-child(3) { animation: scan-word 250ms calc(var(--highlight-start) + 610ms); }
-    .mission-question span:nth-child(4) { animation: scan-word 380ms calc(var(--highlight-start) + 860ms); }
-    .mission-question span:nth-child(5) { animation: scan-word 310ms calc(var(--highlight-start) + 1240ms); }
-    .mission-question strong { animation: wait-for-scan calc(var(--highlight-start) + 1550ms); }
-  }
-
-  @keyframes scan-word {
-    from, to { background-color: var(--scan-fill); color: var(--scan-color); }
-  }
-  @keyframes wait-for-scan {
-    from, to { background-color: transparent; color: inherit; }
+  .mission-question .highlighted {
+    background-color: var(--scan-fill);
+    color: var(--scan-color);
   }
 
   @media (max-width: 370px) {
@@ -1588,7 +1573,38 @@
   <main id="main">
     <section class="hero">
       <div class="container">
-        <h1 class="mission-question"><span>What</span> <span>can</span> <span>you</span> <span>do</span> <span>with</span> <strong>one button?</strong></h1>
+        <h1 class="mission-question"><span>What</span> <span>can</span> <span>you</span> <span>do</span> <span>with</span> <strong class="highlighted">one button?</strong></h1>
+        <script>
+          (() => {
+            const question = document.querySelector('.mission-question');
+            const words = question.querySelectorAll('span');
+            const finish = question.querySelector('strong');
+            const motion = matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)');
+            const canAnimate = () => motion.matches && !document.body.classList.contains('a11y-reduced-motion');
+            if (!canAnimate()) return;
+
+            // Start each word's clock when it appears. A slow frame must never skip a word.
+            const durations = [380, 300, 360, 380, 320];
+            let index = 0;
+            let nextChange = performance.now() + 2300;
+            finish.classList.remove('highlighted');
+            function read(now) {
+              const stop = !canAnimate();
+              if (stop || now >= nextChange) {
+                if (index > 0) words[index - 1].classList.remove('highlighted');
+                if (stop || index === words.length) {
+                  finish.classList.add('highlighted');
+                  return;
+                }
+                words[index].classList.add('highlighted');
+                nextChange = performance.now() + durations[index];
+                index++;
+              }
+              requestAnimationFrame(read);
+            }
+            requestAnimationFrame(read);
+          })();
+        </script>
         <p class="hero-subtitle">NARBE Foundation helps people with complex access needs play, connect, and make their own choices. We start with what someone can do independently using a single switch.</p>
 
         <div style="margin-top: 1rem;">
